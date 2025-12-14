@@ -86,7 +86,100 @@ html.theme-nailong .glass-card {
   box-shadow: 8px 8px 0px rgba(255, 217, 61, 0.4); /* 这种“硬投影”很有卡通感 */
   border: 4px solid #fff; /* 加粗白边框 */
 }
+/* ... 之前的代码 ... */
 
+/* 5. 银河流光主题 (Galaxy & Neon) */
+html.theme-galaxy {
+  /* 🌌 深空黑背景 */
+  --bg-primary: #030014;       /* 接近纯黑的深蓝紫 */
+  --bg-secondary: #0f0c29;     /* 次级深色 */
+  --text-primary: #ffffff;     /* 纯白 */
+  --text-secondary: #94a3b8;   /* 蓝灰 */
+  --accent-color: #a855f7;     /* 紫色作为基础强调色 */
+  --border-color: rgba(255, 255, 255, 0.15);
+  
+  --font-body: 'Inter', system-ui, sans-serif;
+  --card-radius: 1rem;
+
+  /* 🌌 极光渐变背景 */
+  background-color: #030014;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(123, 31, 162, 0.2), transparent 50%),
+    radial-gradient(circle at 0% 50%, rgba(33, 150, 243, 0.1), transparent 50%);
+}
+
+/* 针对银河主题的特殊样式：流光文字 */
+html.theme-galaxy h1 span.bg-clip-text {
+  /* 覆盖默认渐变，使用参考图里的 青->紫->粉 */
+  background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 30%, #a855f7 70%, #ff00cc 100%) !important;
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5)); /* 发光效果 */
+}
+
+/* 针对银河主题的按钮：渐变按钮 */
+html.theme-galaxy button.bg-\[var\(--accent-color\)\] {
+  background-image: linear-gradient(to right, #4facfe, #00f2fe) !important; /* 默认青色渐变 */
+  color: #000 !important;
+}
+
+html.theme-galaxy .glass-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 30px rgba(123, 31, 162, 0.15); /* 紫色氛围光 */
+}
+/* ... 之前的代码 ... */
+
+/* 6. 深渊·地狱模式 (Abyss v0.666) */
+html.theme-abyss {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0000;
+  --text-primary: #ff0000;      /* 鲜血红 */
+  --text-secondary: #8b0000;    /* 干涸红 */
+  --accent-color: #ff0000;
+  --border-color: #330000;
+  --font-body: 'Noto Serif SC', serif; /* 只有地狱模式用宋体 */
+  --card-radius: 0px;           /* 地狱没有圆角 */
+
+  background-color: #000;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='24' font-size='24'%3E💀%3C/text%3E%3C/svg%3E"), auto;
+}
+
+/* 📺 故障文字特效 */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+html.theme-abyss .glitch-text {
+  position: relative;
+  animation: pulse-red 2s infinite;
+  font-family: 'Creepster', cursive; /* 标题用恐怖字体 */
+}
+
+/* 🩸 血液滴落动画 */
+@keyframes bloodDrip {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* 🔴 红色呼吸灯 */
+@keyframes pulse-red {
+  0%, 100% { text-shadow: 0 0 5px #ff0000; }
+  50% { text-shadow: 0 0 20px #ff0000, 0 0 40px #8b0000; }
+}
+
+/* 🖥️ 扫描线效果 */
+html.theme-abyss::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
 /* ... 之前的 body 定义 ... */
 :root, html.theme-cyberpunk {
   /* ... */
